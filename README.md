@@ -86,16 +86,16 @@ php -S 127.0.0.1:8000 -t public
 ```
 
 L'application est ensuite accessible aux adresses suivantes :
-- Catalogue des films : `[http://127.0.0.1:8000/catalogue](http://127.0.0.1:8000/catalogue)`
-- Détail d'un film & avis : `[http://127.0.0.1:8000/catalogue/](http://127.0.0.1:8000/catalogue/){id}`
-- Ma Watchlist personnelle : `[http://127.0.0.1:8000/watchlist](http://127.0.0.1:8000/watchlist)`
-- Basculer l'état d'un film en watchlist (API JSON) : `POST [http://127.0.0.1:8000/watchlist/toggle/](http://127.0.0.1:8000/watchlist/toggle/){id}`
-- Ajouter un film (Admin) : `[http://127.0.0.1:8000/catalogue/nouveau](http://127.0.0.1:8000/catalogue/nouveau)`
-- Modifier un film (Admin) : `[http://127.0.0.1:8000/catalogue/](http://127.0.0.1:8000/catalogue/){id}/modifier`
-- Gestion des catégories (Admin) : `[http://127.0.0.1:8000/category](http://127.0.0.1:8000/category)`
-- Inscription / Connexion : `[http://127.0.0.1:8000/register](http://127.0.0.1:8000/register)` et `[http://127.0.0.1:8000/login](http://127.0.0.1:8000/login)`
-- Rapport Legacy Box-Office : `[http://127.0.0.1:8000/legacy/rapport](http://127.0.0.1:8000/legacy/rapport)`
-- Statut API : `[http://127.0.0.1:8000/api/catalogue](http://127.0.0.1:8000/api/catalogue)`
+- Catalogue des films : `http://127.0.0.1:8000/catalogue`
+- Détail d'un film & avis : `http://127.0.0.1:8000/catalogue/id`
+- Ma Watchlist personnelle : `http://127.0.0.1:8000/watchlist`
+- Basculer l'état d'un film en watchlist (API JSON) : `http://127.0.0.1:8000/watchlist/toggle/id`
+- Ajouter un film (Admin) : `http://127.0.0.1:8000/catalogue/nouveau`
+- Modifier un film (Admin) : `http://127.0.0.1:8000/catalogue/id/modifier`
+- Gestion des catégories (Admin) : `http://127.0.0.1:8000/category`
+- Inscription / Connexion : `http://127.0.0.1:8000/register` et `http://127.0.0.1:8000/login`
+- Rapport Legacy Box-Office : `http://127.0.0.1:8000/legacy/rapport`
+- Statut API : `http://127.0.0.1:8000/api/catalogue`
 
 ## Structure du projet
 
