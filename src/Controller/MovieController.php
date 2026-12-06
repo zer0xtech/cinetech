@@ -3,6 +3,8 @@
 namespace App\Controller;
 
 use App\Entity\Movie;
+use App\Entity\Review;
+use App\Form\ReviewType;
 use App\Form\MovieType;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\Request;
@@ -13,10 +15,9 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
-
 final class MovieController extends AbstractController
 {
-    #[Route('/catalogue', name: 'app_movie_index', methods: ['GET'])]
+    #[Route('/catalogue', name: 'app_movie_index', methods: ['GET', 'POST'])]
     public function index(MovieRepository $movieRepository): Response
     {
         $movies = $movieRepository->findAll();
@@ -37,9 +38,28 @@ final class MovieController extends AbstractController
     // }
 
     #[Route('/catalogue/{id}', name: 'nom_movie_show', requirements: ['id' => '\d+'])]
-    public function show(Movie $movie): Response
+    public function show(Movie $movie, Request $request, EntityManagerInterface $em): Response
     {
-        return $this->render('movie/show.html.twig', ['movie' => $movie]);
+        $review = new Review();
+        $form = $this->createForm(ReviewType::class, $review);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted()) {
+            $review->setMovie($movie);
+            $review->setAuthor($this->getUser());
+            $review->setCreatedAt(new \DateTimeImmutable());
+
+            $em->persist($review);
+            $em->flush();
+
+            $this->addFlash('success', 'Votre avis a bien été publié.');
+            return $this->redirectToRoute('app_movie_index', [], Response::HTTP_SEE_OTHER);
+        }
+
+        return $this->render('movie/show.html.twig', [
+            'movie' => $movie,
+            'reviewForm' => $form,
+        ]);
     }
     
     #[IsGranted('ROLE_ADMIN')]
