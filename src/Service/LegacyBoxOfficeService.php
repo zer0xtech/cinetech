@@ -24,7 +24,7 @@ final class LegacyBoxOfficeService
             return 0;
         }
 
-        $average = array_sum($ratings) / count($ratings);
+        $average = array_sum($validRatings) / count($validRatings);
         
         return round($average, 1);
     }
@@ -33,7 +33,7 @@ final class LegacyBoxOfficeService
     {
         $price = $basePrice;
 
-        if ($age < 18 || $age > 65) {
+        if ($age < 18 or $age >= 65) {
             $price *= 0.75;
         } 
         if ($isMember) {
